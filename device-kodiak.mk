@@ -23,6 +23,10 @@ include device/google/malibu/common.mk
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/config/default_volume_tables.xml
 
+# IMS
+PRODUCT_PACKAGES += \
+    android.hardware.telephony.ims.prebuilt.xml
+
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworkResOverlayProductSpacecraft \
