@@ -1,1 +1,1 @@
-require board=grizzly|kodiak|cubs
+require board=kodiak|kodiak_2
