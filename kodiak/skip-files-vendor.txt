@@ -75,6 +75,7 @@ bin/hw/android.hardware.drm-service.clearkey
 bin/hw/android.hardware.gatekeeper-service.trusty
 bin/hw/android.hardware.health.storage-service.default
 bin/hw/android.hardware.nfc-service.st
+bin/hw/android.hardware.nfc2-service.st
 bin/hw/android.hardware.secure_element-service.thales
 bin/hw/android.hardware.security.keymint-service.rust.trusty
 bin/hw/android.hardware.security.secretkeeper.trusty
@@ -266,9 +267,9 @@ etc/init/atrace_categories.rc
 etc/init/boringssl_self_test.rc
 etc/init/health-storage-default.rc
 etc/init/hostapd.android.rc
-etc/init/hw/init.efs.rc
 etc/init/init.pixel.rc
 etc/init/nfc-service-default.rc
+etc/init/nfc2-service-default.rc
 etc/init/pixel-mm-gki.rc
 etc/init/rebalance_interrupts-vendor.gs101.rc
 etc/init/vndservicemanager.rc
@@ -361,6 +362,7 @@ etc/vintf/manifest/android.hardware.wifi.hostapd.xml
 etc/vintf/manifest/android.hardware.wifi.supplicant.xml
 etc/vintf/manifest/health-storage-default.xml
 etc/vintf/manifest/nfc-service-default.xml
+etc/vintf/manifest/nfc2-service-default.xml
 etc/wifi/wpa_supplicant.conf
 lib64/android.frameworks.stats-V1-ndk.so
 lib64/android.frameworks.stats-V2-ndk.so
@@ -481,6 +483,16 @@ lib64/soundfx/libreverbaidl.so
 lib64/soundfx/libreverbwrapper.so
 lib64/soundfx/libvisualizer.so
 lib64/soundfx/libvisualizeraidl.so
+odm/etc/build.prop
+odm/etc/group
+odm/etc/passwd
+odm/etc/selinux/odm_file_contexts
+odm/etc/selinux/odm_hwservice_contexts
+odm/etc/selinux/odm_mac_permissions.xml
+odm/etc/selinux/odm_property_contexts
+odm/etc/selinux/odm_seapp_contexts
+odm/etc/selinux/odm_sepolicy.cil
+odm/etc/selinux/odm_service_contexts
 odm_dlkm/etc/build.prop
 
 # Exclude overlays, symlinks and extra files that we override
@@ -500,7 +512,8 @@ overlay/framework-res__kodiak__auto_generated_rro_vendor.apk
 
 overlay/NfcOverlayKodiakGsi.apk
 overlay/PixelNfcOverlayCommon.apk
-overlay/UwbOverlayMT5/UwbOverlayMT5Gsi.apk
+overlay/RilExtOverlayRRO.apk
+overlay/UwbOverlayPKK4/UwbOverlayPKK4Gsi.apk
 
 # Symlinks
 lib/modules
@@ -739,15 +752,10 @@ lib64/libui.so
 lib64/libutilscallstack.so
 
 # Odex
-framework/oat/arm64/com.google.android.camera.experimental2025.odex
-framework/oat/arm64/com.google.android.camera.experimental2025.vdex
+framework/oat/arm64/com.google.android.camera.experimental2026.odex
+framework/oat/arm64/com.google.android.camera.experimental2026.vdex
 
-# Rust
-bin/dump/dump_modem
-bin/fwtp_tool
-bin/gpuflag
-bin/hw/vendor.google.mte_launcher
-bin/pixelmd
+# Rust dylibs
 lib64/libaconfig_storage_file.dylib.so
 lib64/libaconfig_storage_protos.dylib.so
 lib64/libaconfig_storage_read_api.dylib.so
@@ -781,6 +789,41 @@ lib64/libserde_core.dylib.so
 lib64/libstrsim.dylib.so
 lib64/libsystem_properties_bindgen_sys.dylib.so
 lib64/libthiserror.dylib.so
+
+lib64/android.hardware.drm-V3-ndk.so
+lib64/android.hardware.nfc-V2-ndk.so
+lib64/android.hardware.wifi.hostapd-V4-ndk.so
+lib64/android.hardware.wifi.supplicant-V6-ndk.so
+lib64/nfc_nci.st21nfc.base.so
+
+lib64/android.hardware.gnss-V7-ndk.so
+lib64/android.hardware.light-V3-ndk.so
+lib64/android.hardware.radio-V5-ndk.so
+lib64/android.hardware.radio.config-V5-ndk.so
+lib64/android.hardware.radio.data-V5-ndk.so
+lib64/android.hardware.radio.ims-V4-ndk.so
+lib64/android.hardware.radio.ims.media-V2-ndk.so
+lib64/android.hardware.radio.messaging-V5-ndk.so
+lib64/android.hardware.radio.modem-V5-ndk.so
+lib64/android.hardware.radio.network-V5-ndk.so
+lib64/android.hardware.radio.sim-V5-ndk.so
+lib64/android.hardware.radio.voice-V5-ndk.so
+lib64/android.hardware.security.keymint-V4-ndk.so
+lib64/google.hardware.image-V1-ndk.so
+lib64/hardware.google.ril_ext-V2-ndk.so
+lib64/libkeymint_support_V4.so
+lib64/libmnl.so
+lib64/libsysutils.so
+lib64/libusbhost.so
+
+etc/vintf/manifest/gnss-default.xml
+lib64/com.google.hardware.pixel.display-V24-ndk.so
+
+lib64/android.hardware.security.keymint-V6-ndk.so
+
+etc/permissions/android.hardware.hardware_keystore.xml
+
+etc/permissions/android.hardware.telephony.ims.prebuilt.xml
 
 # Completely skip files that are not required
 
