@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "ConnectivityResourcesOverlaySpacecraftOverride",
+    name: "PixelWifiOverlay2026Kodiak",
     product_specific: true,
 }

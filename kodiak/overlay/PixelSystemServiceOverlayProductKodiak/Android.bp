@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "PixelWifiOverlay2025Kodiak",
+    name: "PixelSystemServiceOverlayProductKodiak",
     product_specific: true,
 }

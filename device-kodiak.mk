@@ -32,14 +32,14 @@ PRODUCT_PACKAGES += \
     SystemUIGoogleOverlayVendorSpacecraft
 
 PRODUCT_PACKAGES += \
-    ConnectivityResourcesOverlaySpacecraftOverride \
     DMServiceOverlayVendorKodiak \
     FrameworkResOverlayProductKodiak \
     FrameworkResOverlayVendorKodiak \
     PixelDisplayServiceOverlayProductKodiak \
     PixelNfcOverlayKodiak \
-    PixelUwbOverlayRG5 \
-    PixelWifiOverlay2025Kodiak \
+    PixelSystemServiceOverlayProductKodiak \
+    PixelUwbOverlayPKK4 \
+    PixelWifiOverlay2026Kodiak \
     SettingsKodiakOverlay \
     SystemUIGoogleOverlayVendorKodiak
 

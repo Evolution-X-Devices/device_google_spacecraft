@@ -4,9 +4,8 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.google.android.connectivity.resources.spacecraft">
-    <overlay android:targetPackage="com.android.connectivity.resources"
-             android:targetName="ServiceConnectivityResourcesConfig"
+          package="com.google.android.pixelsystemservice.overlay.product.kodiak">
+    <overlay android:targetPackage="com.google.android.pixelsystemservice"
              android:isStatic="true"
-             android:priority="0" />
+             android:priority="1" />
 </manifest>
