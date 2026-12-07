@@ -23,11 +23,17 @@ PRODUCT_SYSTEM_NAME := generic_system_google
 TARGET_SCREEN_HEIGHT := 2992
 TARGET_SCREEN_WIDTH := 1344
 
+STOCK_BUILD_ID := CP4A.261205.008.B2
+STOCK_BUILD_NUMBER := 16937301
+ifeq ($(STOCK_BUILD_NUMBER),STOCK_INCREMENTAL)
+$(warning lineage_kodiak.mk: STOCK_BUILD_NUMBER is not set, run extract-stock-kernel.py --update-fingerprint)
+endif
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="kodiak-user 17 CP3A.261005.005 16271449 release-keys" \
-    BuildSystemDesc="generic_system_google-user 17 CP3A.261005.005 16271449 release-keys" \
-    BuildFingerprint=google/kodiak/kodiak:17/CP3A.261005.005/16271449:user/release-keys \
-    BuildSystemFingerprint=google/generic_system_google/generic:17/CP3A.261005.005/16271449:user/release-keys \
+    BuildDesc="kodiak-user 17 $(STOCK_BUILD_ID) $(STOCK_BUILD_NUMBER) release-keys" \
+    BuildSystemDesc="generic_system_google-user 17 $(STOCK_BUILD_ID) $(STOCK_BUILD_NUMBER) release-keys" \
+    BuildFingerprint=google/kodiak/kodiak:17/$(STOCK_BUILD_ID)/$(STOCK_BUILD_NUMBER):user/release-keys \
+    BuildSystemFingerprint=google/generic_system_google/generic:17/$(STOCK_BUILD_ID)/$(STOCK_BUILD_NUMBER):user/release-keys \
     DeviceProduct=$(DEVICE_CODENAME)
 
 $(call inherit-product, $(VENDOR_PATH)/$(DEVICE_CODENAME)-vendor.mk)
