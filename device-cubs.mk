@@ -26,16 +26,17 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     FrameworkResOverlayProductSpacecraft \
     FrameworkResOverlayVendorSpacecraft \
-    PixelNfcOverlaySpacecraft \
     SafetyRegulatoryInfoOverlayProductSpacecraft \
     SystemUIGoogleOverlayVendorSpacecraft
 
 PRODUCT_PACKAGES += \
     DMServiceOverlayVendorCubs \
+    FrameworkResOverlayProductCubs \
     FrameworkResOverlayVendorCubs \
     PixelDisplayServiceOverlayProductCubs \
     PixelNfcOverlayCubs \
-    PixelWifiOverlay2025_4383Cubs \
+    PixelSystemServiceOverlayProductCubs \
+    PixelWifiOverlay2026Cubs \
     SettingsCubsOverlay \
     SystemUIGoogleOverlayVendorCubs
 

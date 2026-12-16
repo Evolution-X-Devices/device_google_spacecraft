@@ -31,14 +31,14 @@ PRODUCT_PACKAGES += \
     SystemUIGoogleOverlayVendorSpacecraft
 
 PRODUCT_PACKAGES += \
-    ConnectivityResourcesOverlaySpacecraftOverride \
     DMServiceOverlayVendorGrizzly \
     FrameworkResOverlayProductGrizzly \
     FrameworkResOverlayVendorGrizzly \
     PixelDisplayServiceOverlayProductGrizzly \
     PixelNfcOverlayGrizzly \
-    PixelUwbOverlayRG5 \
-    PixelWifiOverlay2025Grizzly \
+    PixelSystemServiceOverlayProductGrizzly \
+    PixelUwbOverlayPKK4 \
+    PixelWifiOverlay2026Grizzly \
     SettingsGrizzlyOverlay \
     SystemUIGoogleOverlayVendorGrizzly
 

@@ -5,9 +5,12 @@
 -->
 <resources>
     <!-- NFC Antenna Location API -->
-    <integer name="device_width">72</integer>
-    <integer name="device_height">152</integer>
+    <integer name="device_width">69</integer>
+    <integer name="device_height">150</integer>
     <integer-array name="antenna_x">
-        <item>31</item>
+        <item>21</item>
+    </integer-array>
+    <integer-array name="antenna_y">
+        <item>12</item>
     </integer-array>
 </resources>
