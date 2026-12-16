@@ -6,23 +6,26 @@
 #
 
 # Kernel
-TARGET_LINUX_KERNEL_VERSION := 6.6
+TARGET_LINUX_KERNEL_VERSION ?= 6.18
 TARGET_KERNEL_DEVICE := spacecraft
 TARGET_KERNEL_DIR := device/google/$(TARGET_KERNEL_DEVICE)-kernels/$(TARGET_LINUX_KERNEL_VERSION)
-TARGET_KERNEL_PLATFORM_SOURCE := google/gs-$(TARGET_LINUX_KERNEL_VERSION)
 
 ifneq ($(TARGET_BOOTS_16K),true)
+ifneq ($(wildcard $(TARGET_KERNEL_DIR)/16kb/),)
 PRODUCT_16K_DEVELOPER_OPTION := true
+endif
 endif
 
 # Inherit from malibu
 include device/google/malibu/common.mk
 
-# Audio
-PRODUCT_COPY_FILES += \
-    frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/config/default_volume_tables.xml
+# IMS
+PRODUCT_PACKAGES += \
+    android.hardware.telephony.ims.prebuilt.xml
 
 # Overlays
+DEVICE_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay-evolution
+
 PRODUCT_PACKAGES += \
     FrameworkResOverlayProductSpacecraft \
     FrameworkResOverlayVendorSpacecraft \
@@ -53,9 +56,6 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/sysconfig/preinstalled-packages-prebuilt-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/preinstalled-packages-prebuilt-product.xml \
     $(DEVICE_PATH)/sysconfig/preinstalled-packages-prebuilt-system_ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/preinstalled-packages-prebuilt-system_ext.xml
 
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/sysconfig/preinstalled-packages-prebuilt-thermometer-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/preinstalled-packages-prebuilt-thermometer-product.xml
-
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/$(DEVICE_CODENAME)/product.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/$(DEVICE_CODENAME)/system_ext.prop
@@ -64,9 +64,6 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/$(DEVICE_CODENAME)/vendor.prop
 # Recovery
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/recovery/init.recovery.device.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.grizzly.rc
-
-PRODUCT_PACKAGES += \
-    init.recovery.spacecraft.touch.rc
 
 # Satellite
 PRODUCT_COPY_FILES += \
