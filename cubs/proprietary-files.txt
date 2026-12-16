@@ -1,14 +1,13 @@
 # All blobs are extracted from Google factory images for each new ASB
+# Pixel 11 (cubs): CP4A.261205.008.B2
 
 # product partition
 
 # Adaptive Connectivity
-product/priv-app/SCONE-v71525/SCONE-v71525.apk;PRESIGNED
+product/priv-app/SCONE/SCONE.apk;PRESIGNED
 
 # AiAi
-product/priv-app/AICorePrebuilt-aicore_20260302.01_RC00/AICorePrebuilt-aicore_20260302.01_RC00.apk;PRESIGNED
-product/priv-app/DeviceIntelligenceNetworkPrebuiltAstrea/DeviceIntelligenceNetworkPrebuiltAstrea.apk;PRESIGNED
-product/priv-app/DevicePersonalizationAiAiPrebuiltPixel2025/DevicePersonalizationAiAiPrebuiltPixel2025.apk;PRESIGNED
+product/priv-app/AICorePrebuilt-aicore_20260703.00_RC01/AICorePrebuilt-aicore_20260703.00_RC01.apk;PRESIGNED
 
 # Audio
 product/etc/ambient/matcher_tah.leveldb
@@ -17,7 +16,6 @@ product/etc/firmware/music_detector.sound_model
 product/etc/firmware/music_detector.sound_model_tflite
 
 # Camera extensions
-product/etc/permissions/androidx.camera.extensions.impl.xml
 product/priv-app/PixelCameraServices/PixelCameraServices.apk;PRESIGNED
 
 # Camera services
@@ -37,9 +35,6 @@ product/framework/libhwinfo.jar
 product/priv-app/HotwordEnrollmentOKGoogleFUSIONPro/HotwordEnrollmentOKGoogleFUSIONPro.apk;PRESIGNED
 product/priv-app/HotwordEnrollmentXGoogleFUSIONPro/HotwordEnrollmentXGoogleFUSIONPro.apk;PRESIGNED
 
-# IMS
-product/etc/sysconfig/allowlist_com.shannon.imsservice.xml
-
 # NFC
 product/etc/libnfc-nci.conf
 
@@ -49,12 +44,11 @@ product/etc/default-permissions/default-permissions_nowplaying.xml
 product/etc/sysconfig/nowplaying_app_26q1.xml
 
 # Permissions
-product/etc/permissions/privapp-permissions-google-p.xml:product/etc/permissions/privapp-permissions-google-p-lineage.xml
+product/etc/permissions/privapp-permissions-google-p.xml:product/etc/permissions/privapp-permissions-google-p-evolution.xml
 product/etc/sysconfig/GoogleCamera_6gb_or_more_ram.xml
 product/etc/sysconfig/google-hiddenapi-package-whitelist.xml
 product/etc/sysconfig/google_build.xml
 product/etc/sysconfig/nexus.xml
-product/etc/sysconfig/nga.xml
 product/etc/sysconfig/pixel_experience_2017.xml
 product/etc/sysconfig/pixel_experience_2018.xml
 product/etc/sysconfig/pixel_experience_2019.xml
@@ -71,6 +65,8 @@ product/etc/sysconfig/pixel_experience_2024.xml
 product/etc/sysconfig/pixel_experience_2024_midyear.xml
 product/etc/sysconfig/pixel_experience_2025.xml
 product/etc/sysconfig/pixel_experience_2025_midyear.xml
+product/etc/sysconfig/pixel_experience_2026.xml
+product/etc/sysconfig/pixel_experience_2026_midyear.xml
 
 # Radio
 product/etc/default-permissions/default-permissions_com.google.android.apps.carrier.carrierwifi.xml
@@ -93,7 +89,7 @@ product/priv-app/TetheringEntitlement/TetheringEntitlement.apk
 product/etc/default-permissions/default-permissions-stargate.xml
 product/etc/permissions/com.google.android.apps.stargate.support.xml
 product/etc/permissions/com.google.android.apps.stargate.xml
-product/priv-app/SatelliteGateway-Phone-v91522000/SatelliteGateway-Phone-v91522000.apk;PRESIGNED
+product/priv-app/SatelliteGateway-Phone-v96792000/SatelliteGateway-Phone-v96792000.apk;PRESIGNED
 
 # VZW
 product/app/VZWAPNLib/VZWAPNLib.apk;PRESIGNED
@@ -116,12 +112,21 @@ system_ext/etc/init/sconed.rc
 # Audio
 system_ext/bin/hw/vendor.google.whitechapel.audio.hal.parserservice
 system_ext/etc/init/vendor.google.whitechapel.audio.hal.parserservice.rc
+system/lib64/android.hardware.audio.common-V6-ndk.so:system_ext/lib64/android.hardware.audio.common-V6-ndk.so;MODULE_SUFFIX=_system_ext
+system/lib64/android.hardware.audio.core-V5-ndk.so:system_ext/lib64/android.hardware.audio.core-V5-ndk.so;MODULE_SUFFIX=_system_ext
+system/lib64/android.hardware.audio.core.sounddose-V5-ndk.so:system_ext/lib64/android.hardware.audio.core.sounddose-V5-ndk.so;MODULE_SUFFIX=_system_ext
+system/lib64/android.hardware.audio.effect-V5-ndk.so:system_ext/lib64/android.hardware.audio.effect-V5-ndk.so;MODULE_SUFFIX=_system_ext
+system/lib64/android.media.audio.common.types-V6-ndk.so:system_ext/lib64/android.media.audio.common.types-V6-ndk.so;MODULE_SUFFIX=_system_ext
+system/lib64/android.media.audio.eraser.types-V3-ndk.so:system_ext/lib64/android.media.audio.eraser.types-V3-ndk.so;MODULE_SUFFIX=_system_ext
+system/lib64/av-audio-types-aidl-ndk.so:system_ext/lib64/av-audio-types-aidl-ndk_stock.so
 
 # Camera extensions
 system_ext/etc/permissions/com.google.android.camera.extensions.xml
-system_ext/etc/permissions/com.google.android.camerax.extensions.xml
 system_ext/framework/com.google.android.camera.extensions.jar
-system_ext/framework/com.google.android.camerax.extensions.jar
+
+# Camera (intelligent camera)
+system_ext/etc/permissions/intelligent_camera_manager.xml
+system_ext/framework/intelligent_camera_manager.jar
 
 # Camera services
 system_ext/app/PersistentBackgroundCameraServices/PersistentBackgroundCameraServices.apk
@@ -151,22 +156,28 @@ system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
 # IMS
 system_ext/etc/permissions/com.android.qns.xml
-system_ext/etc/permissions/com.shannon.imsservice.xml
-system_ext/etc/permissions/com.shannon.rcsservice.xml
-system_ext/lib64/libmediaadaptor.so
 system_ext/lib64/libpixelimsmedia.so
 system_ext/lib64/vendor.google.whitechapel.audio.audioext@4.0.so
-system_ext/lib64/vendor.google.whitechapel.audio.extension-V8-ndk.so
+system_ext/lib64/vendor.google.whitechapel.audio.extension-V10-ndk.so
 system_ext/priv-app/PixelImsMediaService/PixelImsMediaService.apk
 system_ext/priv-app/PixelQualifiedNetworksService/PixelQualifiedNetworksService.apk
-system_ext/priv-app/ShannonIms/ShannonIms.apk;PRESIGNED
-system_ext/priv-app/ShannonRcs/ShannonRcs.apk;PRESIGNED
 
 # Permissions
-system_ext/etc/permissions/privapp-permissions-google-se.xml:system_ext/etc/permissions/privapp-permissions-google-se-lineage.xml
+system_ext/etc/permissions/privapp-permissions-google-se.xml:system_ext/etc/permissions/privapp-permissions-google-se-evolution.xml
 
 # Plugin provider
 system_ext/framework/malibu-plugin-provider.jar
+
+# Quick Share extension
+product/etc/default-permissions/default-permissions-com.google.android.mosey.xml
+product/etc/permissions/privapp-permissions-com.google.android.mosey.xml
+product/etc/sysconfig/hiddenapi-allowlist-mosey.xml
+system_ext/bin/mosey_server
+system_ext/etc/init/mosey.rc
+system_ext/etc/permissions/com.google.android.moseylib.xml
+system_ext/etc/vintf/manifest/manifest_mosey.xml
+system_ext/framework/com.google.android.moseylib.jar
+system_ext/lib64/libmosey_daemon_ffi.so
 
 # Radio
 system_ext/etc/default-permissions/default-permissions-euiccpixel.xml
@@ -179,10 +190,9 @@ system_ext/etc/permissions/privapp-permlist_com.google.android.grilservice.xml
 system_ext/framework/RadioConfigLib.jar
 system_ext/framework/google-ril.jar
 system_ext/priv-app/CarrierSetup/CarrierSetup.apk;PRESIGNED
-system_ext/priv-app/ConnectivityThermalPowerManager/ConnectivityThermalPowerManager.apk
+system_ext/etc/permissions/ConnectivityThermalPowerManagerNextgen.xml
+system_ext/priv-app/ConnectivityThermalPowerManagerNextgen/ConnectivityThermalPowerManagerNextgen.apk
 system_ext/priv-app/EuiccGoogleOverlay/EuiccGoogleOverlay.apk
-system_ext/priv-app/EuiccSupportPixel-P23/DKA_0302_25.up
-system_ext/priv-app/EuiccSupportPixel-P23/DKA_0303_02x_25.up
 system_ext/priv-app/EuiccSupportPixel-P23/DKA_0303_03x_25.up
 system_ext/priv-app/EuiccSupportPixel-P23/EuiccSupportPixel-P23.apk;PRESIGNED
 system_ext/priv-app/EuiccSupportPixel-P23/esim-full-v1-security.img
@@ -191,21 +201,30 @@ system_ext/priv-app/EuiccSupportPixelPermissions/EuiccSupportPixelPermissions.ap
 system_ext/priv-app/grilservice/grilservice.apk;PRESIGNED
 system_ext/priv-app/ril-extension/ril-extension.apk;PRESIGNED
 
-# RIL
-system_ext/app/OemRilHookService/OemRilHookService.apk
-system_ext/etc/permissions/com.samsung.slsi.telephony.oemril.xml
-system_ext/etc/permissions/oemrilhook.xml
-system_ext/framework/oemrilhook.jar
-system_ext/priv-app/OemRilService/OemRilService.apk;PRESIGNED
+# RIL (MediaTek T900 modem)
+system_ext/etc/default-permissions/default-permissions_com.google.android.modem.pms_full.xml
+system_ext/etc/init/init.pms.rc
+system_ext/etc/permissions/com.google.android.modem.pms.lib.xml
+system_ext/etc/permissions/com.google.android.modem.pms.xml
+system_ext/framework/com.google.android.modem.pms.lib.jar
+system_ext/lib64/libMIPC-native.so;SYMLINK=system_ext/priv-app/ConnectivityThermalPowerManagerNextgen/lib/arm64/libMIPC-native.so
+system_ext/lib64/libmipc.so
+system_ext/lib64/libmtkproperty.so
+system_ext/lib64/libmtkrillog.so
+system_ext/lib64/libtrm.so
+system_ext/priv-app/PMSPersistApp/PMSPersistApp.apk;PRESIGNED
+system_ext/priv-app/PixelModemService/PixelModemService.apk;PRESIGNED
 
 # Satellite
-system_ext/etc/permissions/privapp-permissions-satellite.xml
 system_ext/priv-app/PixelSatelliteService/PixelSatelliteService.apk
-system_ext/priv-app/VendorSatelliteService/VendorSatelliteService.apk
+system_ext/priv-app/VendorImplSatelliteService/VendorImplSatelliteService.apk
 
 # VINTF
 system_ext/etc/vintf/aocx_framework_compatibility_matrix_system_ext
 system_ext/etc/vintf/imageprocessing_hal_framework_compatibility_matrix_system_ext
+system_ext/etc/vintf/intelligent_camera_hal_framework_compatibility_matrix_system_ext
+system_ext/etc/vintf/intelligent_camera_server_framework_compatibility_matrix_system_ext
+system_ext/etc/vintf/radio_framework_compatibility_matrix_system_ext
 
 # VZW
 system_ext/etc/permissions/vzw_mvs_permissions.xml
@@ -214,6 +233,10 @@ system_ext/priv-app/MyVerizonServices/MyVerizonServices.apk;PRESIGNED
 # Watchdog
 system_ext/bin/gs_watchdogd
 system_ext/etc/init/init.gs_watchdogd.rc
+
+# Wi-Fi
+system_ext/etc/wifi/p2p_supplicant_mainline_overlay.conf
+system_ext/etc/wifi/wpa_supplicant_mainline_overlay.conf
 
 # recovery partition
 
@@ -231,9 +254,24 @@ recovery/system/etc/vintf/manifest/android.hardware.health-service.malibu.xml:re
 recovery/lib/firmware/usb_phy_fw.bin
 recovery/lib/firmware/usb_phy_fw_2.27.0.bin
 
-# Rust - from CP2A.260805.005
-vendor/bin/dump/dump_modem|126ba65ea84c3fee868611f527aaed2312e4b2ad
-vendor/bin/fwtp_tool|b85a341e1bdd5fab1aa339580f926f52a20fa246
-vendor/bin/gpuflag|7f1689f909dbc423b49f56b4192c5b2bb5501851
-vendor/bin/hw/vendor.google.mte_launcher|f9cdf2e9ce61e0a4018429a6541e6d4574d77c36
-vendor/bin/pixelmd|dc99dd279af5a75bbe1618dfc9750905755496eb
+# Rust
+vendor/lib64/libandroid_logger.dylib.so:vendor/lib64/libandroid_logger_stock.dylib.so
+vendor/lib64/libanstyle.dylib.so:vendor/lib64/libanstyle_stock.dylib.so
+vendor/lib64/libbitflags.dylib.so:vendor/lib64/libbitflags_stock.dylib.so
+vendor/lib64/libclap_builder.dylib.so:vendor/lib64/libclap_builder_stock.dylib.so
+vendor/lib64/libclap_lex.dylib.so:vendor/lib64/libclap_lex_stock.dylib.so
+vendor/lib64/libcommand_fds.dylib.so:vendor/lib64/libcommand_fds_stock.dylib.so
+vendor/lib64/libenv_filter.dylib.so:vendor/lib64/libenv_filter_stock.dylib.so
+vendor/lib64/liblog_rust.dylib.so:vendor/lib64/liblog_rust_stock.dylib.so
+vendor/lib64/liblogger.dylib.so:vendor/lib64/liblogger_stock.dylib.so
+vendor/lib64/libneli.dylib.so:vendor/lib64/libneli_stock.dylib.so
+vendor/lib64/libnix.dylib.so:vendor/lib64/libnix_stock.dylib.so
+vendor/lib64/librustutils.dylib.so:vendor/lib64/librustutils_stock.dylib.so
+vendor/lib64/libstd.dylib.so:vendor/lib64/libstd_stock.dylib.so
+vendor/lib64/libstrsim.dylib.so:vendor/lib64/libstrsim_stock.dylib.so
+
+# GNSS
+vendor/etc/vintf/manifest/gnss-default.xml:vendor/etc/vintf/manifest/android.hardware.gnss-service.mediatek.xml
+
+# Display
+vendor/lib64/com.google.hardware.pixel.display-V24-ndk.so:vendor/lib64/com.google.hardware.pixel.display-V24-ndk_stock.so
