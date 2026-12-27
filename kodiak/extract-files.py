@@ -41,6 +41,10 @@ def lib_fixup_system_ext_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'system_ext' else None
 
 
+def lib_fixup_source_protobuf(lib: str, *args, **kwargs):
+    return lib.removesuffix('-6.33.5-absl20260526')
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -62,13 +66,15 @@ lib_fixups: lib_fixups_user_type = {
         'android.hardware.audio.effect-V5-ndk',
         'android.media.audio.common.types-V6-ndk',
         'android.media.audio.eraser.types-V3-ndk',
-        # Stock system library that libMIPC-native needs, copied into system_ext
-        'libprotobuf-cpp-lite-6.33.5-absl20260526',
     ): lib_fixup_system_ext_suffix,
     (
         'libclang_rt.hwasan-arm-android',
         'libclang_rt.hwasan-aarch64-android',
     ): lib_fixup_remove_arch_suffix,
+    (
+        'libprotobuf-cpp-full-6.33.5-absl20260526',
+        'libprotobuf-cpp-lite-6.33.5-absl20260526',
+    ): lib_fixup_source_protobuf,
 }
 
 blob_fixups: blob_fixups_user_type = {

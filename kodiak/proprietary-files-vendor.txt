@@ -836,8 +836,6 @@ vendor/lib64/libpixelatoms_defs.so
 vendor/lib64/libpixelhealth.so
 vendor/lib64/libpixelstats.so
 vendor/lib64/libpixelstatsflags.so
-vendor/lib64/libprotobuf-cpp-full-6.33.5-absl20260526.so
-vendor/lib64/libprotobuf-cpp-lite-6.33.5-absl20260526.so
 vendor/lib64/libqfp-service.so
 vendor/lib64/libqfpsuez.so
 vendor/lib64/libqfputils.so
