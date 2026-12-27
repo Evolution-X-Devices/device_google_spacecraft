@@ -8,6 +8,6 @@
     <integer name="device_width">74</integer>
     <integer name="device_height">160</integer>
     <integer-array name="antenna_x">
-        <item>29</item>
+        <item>28</item>
     </integer-array>
 </resources>
