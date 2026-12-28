@@ -9,6 +9,10 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 WITH_ADB_INSECURE := true
 endif
 
+# Preloaded classes. This must come before vendor/lineage to take precedence
+PRODUCT_COPY_FILES += \
+    frameworks/base/config/preloaded-classes:$(TARGET_COPY_OUT_SYSTEM)/etc/preloaded-classes
+
 # Inherit some common stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
